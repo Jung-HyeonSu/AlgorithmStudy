@@ -1,18 +1,13 @@
 import java.util.*;
+
 class Solution {
     public int solution(int[] nums) {
-        Arrays.sort(nums);
         int answer = 0;
-        for(int i=0; i<nums.length; i++){
-            if(i == 0 || nums[i-1] != nums[i]){
-                answer++;
-            }
+        Map<Integer, Integer> count = new HashMap<>();
+        for(int i : nums){
+            count.put(i, count.getOrDefault(i, 0)+1);
         }
-        if(answer<nums.length/2){
-            return answer;
-        }
-        else{
-            return nums.length/2;
-        }
+
+        return count.size() < nums.length/2 ? count.size() : nums.length/2;
     }
 }
