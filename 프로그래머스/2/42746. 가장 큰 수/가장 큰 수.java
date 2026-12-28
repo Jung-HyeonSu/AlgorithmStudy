@@ -2,22 +2,16 @@ import java.util.*;
 
 class Solution {
     public String solution(int[] numbers) {
-        StringBuilder sb = new StringBuilder();
-
-        String[] strNumbers = Arrays.stream(numbers)
-                .mapToObj(String::valueOf)
-                .toArray(String[]::new);
-
-        Arrays.sort(strNumbers, (a, b) -> (b + a).compareTo(a + b));
-
-        for (String num : strNumbers) {
-            sb.append(num);
+        String[] arr = new String[numbers.length];
+        for (int i = 0; i < numbers.length; i++) {
+            arr[i] = String.valueOf(numbers[i]);
         }
 
-        if (sb.toString().charAt(0) == '0') {
+        Arrays.sort(arr, (a, b) -> (b + a).compareTo(a + b));
+        if (arr[0].equals("0")) {
             return "0";
         }
-        
-        return sb.toString();
+
+        return String.join("", arr);
     }
 }
