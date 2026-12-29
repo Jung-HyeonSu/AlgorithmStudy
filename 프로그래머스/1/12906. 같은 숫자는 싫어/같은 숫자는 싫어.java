@@ -2,14 +2,17 @@ import java.util.*;
 
 public class Solution {
     public int[] solution(int []arr) {
-        Stack<Integer> stack = new Stack<>();
-        for (int i : arr) {
-            // 스택이 비어있거나 i가 직전에 담긴 값과 다를 경우 스택에 i 넣기
-            if (stack.empty() || !stack.peek().equals(i)) {
-                stack.push(i);
+        Stack<Integer> s = new Stack<>();
+        for(int i =0; i<arr.length; i++){
+            if(s.isEmpty() || arr[i] != arr[i-1]){
+                s.push(arr[i]);
             }
         }
-
-        return stack.stream().mapToInt(i -> i).toArray();
+        int[] answer = new int[s.size()];
+        
+        for(int i =0; i<s.size(); i++){
+            answer[i] = s.get(i);
+        }
+        return answer;
     }
 }
