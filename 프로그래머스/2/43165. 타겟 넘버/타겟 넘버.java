@@ -1,27 +1,13 @@
 class Solution {
-    int count = 0;
     public int solution(int[] numbers, int target) {
-        int answer = 0;
-        dfs(numbers, 0, target, 0);
-        answer = count;
-        
-        return answer;
+        return dfs(numbers, target, 0, 0);
     }
     
-    public void dfs(int[] numbers, int depth, int target, int result){
-        if (depth == numbers.length){
-            if (target == result){
-                count++;
-            }
-            return;
+    int dfs(int[] numbers, int target, int i, int sum){
+        if (i == numbers.length) {
+            return sum == target ? 1 : 0;
         }
-        
-        int plus = result + numbers[depth];
-        int minus = result - numbers[depth];
-        
-        dfs(numbers, depth+1, target, plus);
-        dfs(numbers, depth+1, target, minus);
-        
+        return dfs(numbers, target, i + 1, sum + numbers[i])
+             + dfs(numbers, target, i + 1, sum - numbers[i]);
     }
-    
 }
